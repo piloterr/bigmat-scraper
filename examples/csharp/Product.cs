@@ -1,0 +1,24 @@
+// BigMat Product API – C# example (.NET 6+, top-level statements)
+// Usage: dotnet new console -n Piloterr && copy this file to Program.cs
+//        PILOTERR_API_KEY=your-key dotnet run
+using System.Text.Json;
+
+var apiKey = Environment.GetEnvironmentVariable("PILOTERR_API_KEY")
+    ?? throw new InvalidOperationException("Set PILOTERR_API_KEY");
+
+using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
+http.DefaultRequestHeaders.Add("x-api-key", apiKey);
+
+var query =
+    "query=" + Uri.EscapeDataString("https://www.bigmat.fr/produits/gros-oeuvre-construction/ciment-chaux-liants/ciment-gris/3660746000060/chaux-grise-cemachaux-hl5-sac-de-25-kg");
+
+var response = await http.GetAsync("https://api.piloterr.com/v2/bigmat/product?" + query);
+var body = await response.Content.ReadAsStringAsync();
+if (!response.IsSuccessStatusCode)
+{
+    Console.Error.WriteLine($"Piloterr error {(int)response.StatusCode}: {body}");
+    return;
+}
+
+using var doc = JsonDocument.Parse(body);
+Console.WriteLine(JsonSerializer.Serialize(doc, new JsonSerializerOptions { WriteIndented = true }));
