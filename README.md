@@ -15,8 +15,8 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [BigMat Product API](#bigmat-product-api) | `/v2/bigmat/product` | 1 | One BigMat product. query is the full product URL. The country is read from the host. |
-| [BigMat Search API](#bigmat-search-api) | `/v2/bigmat/search` | 1 | Product search on the BigMat country sites. query is the keyword. region is fr, be, it, es, pt, or cz. page starts at 1. |
+| [BigMat Product API](#bigmat-product-api) | `/v2/bigmat/product` | 100 | One BigMat product. query is the full product URL. The country is read from the host. |
+| [BigMat Search API](#bigmat-search-api) | `/v2/bigmat/search` | 100 | Product search on the BigMat country sites. query is the keyword. region is fr, be, it, es, pt, or cz. page starts at 1. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 One BigMat product. query is the full product URL. The country is read from the host.
 
-`GET | POST https://api.piloterr.com/v2/bigmat/product` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/bigmat/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -156,7 +156,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Product search on the BigMat country sites. query is the keyword. region is fr, be, it, es, pt, or cz. page starts at 1.
 
-`GET | POST https://api.piloterr.com/v2/bigmat/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/bigmat/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -318,7 +318,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/bigmat/product` **1**, `/v2/bigmat/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/bigmat/product` **100**, `/v2/bigmat/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the BigMat API return?
 
